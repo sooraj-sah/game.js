@@ -1,0 +1,42 @@
+#region imports
+
+const readline = require('readline');//#endregion
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout,
+});
+
+//# number value exit
+
+const secretNumber = Math.floor(Math.random() * 100) + 1;
+let attempts = 0;
+
+console.log('Welcome to Guess the Number!');
+console.log('I picked a number between 1 and 100. Try to guess it.');
+
+function askGuess() {
+  rl.question('Your guess: ', (input) => {
+    const guess = Number(input.trim());
+    attempts += 1;
+
+    if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
+      console.log('Please enter an integer between 1 and 100.');
+      askGuess();
+      return;
+    }
+
+    if (guess == secretNumber) {
+      console.log(`🎉 Correct! The number was ${secretNumber}. 
+        Attempts: ${attempts}`);
+      rl.close();
+      return;
+    }
+
+    console.log(guess < secretNumber ? 'Too low. Try again.' : 'Too high. Try again.');
+    askGuess();
+  });
+}
+
+askGuess();
+
